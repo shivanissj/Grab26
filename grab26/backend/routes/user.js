@@ -1,0 +1,10 @@
+const r = require('express').Router(), mongoose = require('mongoose'), { User } = require('../models'), { protect } = require('../middleware/auth');
+const dbReady = () => mongoose.connection.readyState === 1;
+r.use(protect);
+r.get('/wishlist', async (q, s) => s.json({ success: true, data: dbReady() ? (await User.findById(q.user._id).populate('wishlist')).wishlist : [] }));
+r.post('/wishlist', async (q, s) => { if (dbReady()) await User.updateOne({ _id: q.user._id }, { $addToSet: { wishlist: q.body.productId } }); s.json({ success: true }); });
+r.delete('/wishlist/:id', async (q, s) => { if (dbReady()) await User.updateOne({ _id: q.user._id }, { $pull: { wishlist: q.params.id } }); s.json({ success: true }); });
+r.get('/addresses', (q, s) => s.json({ success: true, data: q.user.addresses || [] }));
+r.post('/addresses', async (q, s) => { q.user.addresses.push(q.body); await q.user.save(); s.status(201).json({ success: true, data: q.user.addresses }); });
+r.delete('/addresses/:id', async (q, s) => { q.user.addresses.pull(q.params.id); await q.user.save(); s.json({ success: true, data: q.user.addresses }); });
+module.exports = r;

@@ -1,0 +1,17 @@
+import { useState } from 'react'; import { Link, useNavigate } from 'react-router-dom'; import { Trash2 } from 'lucide-react'; import { api, useStore } from '../store';
+export const calc = (cart, pct = 0, delivery = 'standard') => { const subtotal = cart.reduce((a, i) => a + i.price * i.qty, 0), discount = Math.round(subtotal * pct / 100), shipping = !cart.length ? 0 : delivery === 'express' ? 149 : subtotal - discount >= 999 ? 0 : 49; return { subtotal, discount, shipping, total: subtotal - discount + shipping }; };
+export function Summary({ cart, pct, delivery }) { const t = calc(cart, pct, delivery); const R = ([l, v, c]) => <div key={l} className={`flex justify-between ${c || ''}`}><span>{l}</span><span>{v}</span></div>;
+  return <div className="space-y-2 text-sm">{[['Subtotal', '₹' + t.subtotal.toLocaleString('en-IN')], ['Discount', '−₹' + t.discount, 'text-ok'], ['Shipping', t.shipping ? '₹' + t.shipping : 'Free']].map(R)}<div className="flex justify-between font-semibold text-base border-t border-line pt-2"><span>Total</span><span>₹{t.total.toLocaleString('en-IN')}</span></div></div>; }
+export default function Cart() {
+  const { cart, setQty, remove, say } = useStore(), nav = useNavigate(), [code, setCode] = useState(''), [pct, setPct] = useState(+sessionStorage.getItem('g26pct') || 0);
+  const apply = async () => { try { const r = await api.post('/coupons/validate', { code, subtotal: calc(cart).subtotal }); setPct(r.data.percent); sessionStorage.setItem('g26pct', r.data.percent); sessionStorage.setItem('g26code', code.toUpperCase()); say(`Coupon applied: ${r.data.percent}% off`); } catch (e) { setPct(0); sessionStorage.removeItem('g26pct'); say(e.response?.data?.message || 'Invalid coupon'); } };
+  if (!cart.length) return <div className="max-w-xl mx-auto py-20 text-center"><p className="font-serif text-2xl text-burg">Your cart is empty</p><Link to="/products" className="btn inline-block mt-4">Browse products</Link></div>;
+  return <div className="max-w-6xl mx-auto px-4 py-8 grid md:grid-cols-[1fr_320px] gap-6"><div className="card p-4 space-y-4"><h1 className="font-serif text-2xl text-burg">Your Cart ({cart.length} items)</h1>
+    {cart.map(i => <div key={i._id + i.color + i.size} className="flex gap-4 items-center border-b border-line pb-4 last:border-0"><img src={i.image} alt="" className="w-20 h-20 rounded-lg object-cover" />
+      <div className="flex-1 text-sm"><p className="font-medium">{i.name}</p><p className="text-muted text-xs">{[i.color, i.size].filter(Boolean).join(' · ')}</p><b className="text-burg">₹{i.price.toLocaleString('en-IN')}</b>
+        <div className="flex items-center gap-2 mt-1"><button className="border border-line rounded px-2" onClick={() => setQty(i, i.qty - 1)}>−</button>{i.qty}<button className="border border-line rounded px-2" onClick={() => setQty(i, i.qty + 1)}>+</button></div></div>
+      <button aria-label="Remove" onClick={() => remove(i)}><Trash2 size={18} className="text-muted" /></button></div>)}</div>
+    <div className="card p-4 h-fit space-y-4"><h2 className="font-semibold">Price Details</h2><Summary cart={cart} pct={pct} />
+      <div className="flex gap-2"><input className="inp" placeholder="Coupon code" value={code} onChange={e => setCode(e.target.value)} /><button className="btn" onClick={apply}>Apply</button></div>
+      <button className="btn w-full" onClick={() => nav('/checkout')}>Proceed to Checkout</button></div></div>;
+}

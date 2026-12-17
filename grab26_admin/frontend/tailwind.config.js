@@ -1,0 +1,1 @@
+export default { content: ['./index.html', './src/**/*.{js,jsx}'], theme: { extend: { colors: { bur: '#800020', dark: '#4A0015', beige: '#FAF3EA', cream: '#FFF9F2', gold: '#C9A46A', ink: '#28201F', mute: '#81736F' }, fontFamily: { serif: ['Playfair Display', 'serif'], sans: ['Inter', 'sans-serif'] } } } };

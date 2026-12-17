@@ -1,0 +1,4 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-beige text-ink font-sans}
+.card{@apply bg-cream rounded-xl border border-gold/30 shadow-sm}
+.btn{@apply px-3 py-2 rounded-lg bg-bur text-white text-sm font-medium hover:bg-dark disabled:opacity-50 focus-visible:outline outline-2 outline-gold}
