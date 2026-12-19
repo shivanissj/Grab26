@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --burgundy: #641C32;
+  --burgundy-dark: #480E20;
+  --burgundy-light: #7E243F;
+  --bg-cream: #FBF4EC;
+  --bg-topbar: #FDF8F2;
+  --warm-beige: #E8D9C5;
+  --card-bg: #FFFFFF;
+  --text-dark: #2B1017;
+  --text-muted: #7C6369;
+  --border-soft: #EDE0D2;
+  --green: #16A34A;
+  --green-bg: #DCFCE7;
+  --orange: #C27803;
+  --orange-bg: #FBEAD5;
+  --blue: #2563EB;
+  --blue-bg: #DBEAFE;
+  --red: #DC2626;
+  --red-bg: #FDE2E2;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-area {
+  flex: 1;
+  margin-left: 256px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg-cream);
+}
+
+.content-body {
+  padding: 24px 32px 36px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.page-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--burgundy-dark);
+  letter-spacing: -0.01em;
+}
+
+.page-header p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.panel-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 2px 12px rgba(100, 28, 50, 0.04);
+  margin-bottom: 20px;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--burgundy-dark);
+}
+
+.view-all-link {
+  background: transparent;
+  border: none;
+  color: var(--burgundy);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.view-all-link:hover {
+  text-decoration: underline;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: #FAF3EA;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+td {
+  padding: 12px 14px;
+  font-size: 0.87rem;
+  border-bottom: 1px solid #F3EAE0;
+  color: var(--text-dark);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.status-delivered, .status-in, .status-approved, .status-resolved {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.status-processing, .status-pending, .status-open {
+  background: var(--orange-bg);
+  color: var(--orange);
+}
+
+.status-shipped {
+  background: #FCE8E8;
+  color: #B44352;
+}
+
+.status-cancelled, .status-out, .status-rejected {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.btn-primary {
+  background: var(--burgundy);
+  color: #fff;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.2s;
+}
+
+.btn-primary:hover {
+  background: var(--burgundy-light);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group.full {
+  grid-column: span 2;
+}
+
+.form-group label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--burgundy-dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 11px 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: #FCF9F5;
+  outline: none;
+  font-size: 0.9rem;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--burgundy);
+}
+
+/* Remove number input up/down arrows */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
